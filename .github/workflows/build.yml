@@ -11,9 +11,11 @@ jobs:
         with: { gradle-version: 8.7 }
       - name: Build
         shell: bash
-        run: gradle assembleDebug --no-daemon --console=plain 2>&1 | tee build.log
+        run: |
+          gradle assembleDebug --no-daemon --console=plain 2>&1 | tee build.log
       - name: Tunjuk ralat
         if: failure()
-        run: grep -E "^e: " build.log | sed 's/^/::error::/' || true
+        run: |
+          grep -E '^e: ' build.log | sed 's/^/::error::/' || true
       - uses: actions/upload-artifact@v4
         with: { name: eis-probe-apk, path: app/build/outputs/apk/debug/app-debug.apk }
