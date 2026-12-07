@@ -29,7 +29,7 @@ class MotionAnalyzer(private val w: Int, private val h: Int) {
             var rs = 0f
             for (c in 0 until w2) {
                 val v = buf.get(base + c * 2).toInt() and 0xFF
-                cols[c] += v; rs += v; sumL += v; sumL2 += v * v
+                cols[c] = cols[c] + v.toFloat(); rs = rs + v.toFloat(); sumL += v; sumL2 += v * v
             }
             rows[r] = rs
         }
@@ -45,9 +45,9 @@ class MotionAnalyzer(private val w: Int, private val h: Int) {
 
     private fun norm(a: FloatArray, cnt: Int) {
         var m = 0f
-        for (i in a.indices) { a[i] /= cnt; m += a[i] }
-        m /= a.size
-        for (i in a.indices) a[i] -= m
+        for (i in a.indices) { a[i] = a[i] / cnt.toFloat(); m = m + a[i] }
+        m = m / a.size.toFloat()
+        for (i in a.indices) a[i] = a[i] - m
     }
 
     private fun shift(a: FloatArray, b: FloatArray): Double {
